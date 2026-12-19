@@ -57,7 +57,164 @@
 
 ---
 
-## 🎓 PHASE 2: ADVANCED PYTHON — Core Mastery (Weeks 5–8)
+## 🔄 EXACT TRANSITION GUIDE — WHEN TO SWITCH
+
+### 🛑 STOP CAMPUSX HERE
+
+**Last CampusX Video:** Episode 60 — "Decorators & Namespace" (or whatever the last video in your CampusX playlist is)
+
+**Verification Checklist Before Switching:**
+- [ ] Can write a class with `__init__`, `__repr__`, `@property`, `@classmethod`, `@staticmethod`
+- [ ] Can write a decorator with arguments: `@decorator(arg)` 
+- [ ] Can explain: closure, LEGB rule, MRO, `__slots__`
+- [ ] Completed all `Basics/Tasks/` and `Basics/Tracker/`
+- [ ] Can write `with open()` context manager, `try/except/else/finally`
+
+**✅ If ALL checked → SWITCH IMMEDIATELY. Do not watch more CampusX.**
+
+---
+
+### 🎯 NEXT 3 VIDEOS (Watch in Order, Code Along)
+
+| Order | Channel | Video Title | Folder to Code In | Time |
+|-------|---------|-------------|-------------------|------|
+| **1** | **ArjanCodes** | "Python Type Hints - The Basics" (or "Type Hints Tutorial") | `11_Advanced_Python/01_Typing/` | 30 min |
+| **2** | **ArjanCodes** | "Python Protocols & Generics" (or "Advanced Type Hints") | `11_Advanced_Python/01_Typing/` | 30 min |
+| **3** | **Corey Schafer** | "Python Type Checking with mypy" | `11_Advanced_Python/01_Typing/` | 20 min |
+
+**After each video:** Write code in `11_Advanced_Python/01_Typing/` → run `mypy --strict` → fix errors → commit.
+
+---
+
+### 📋 EXACT STEP-BY-STEP SEQUENCE (Day-by-Day)
+
+#### **DAY 1–2: Typing Foundation** → `11_Advanced_Python/01_Typing/`
+
+| Step | Action | Command |
+|------|--------|---------|
+| 1 | Watch ArjanCodes "Type Hints Basics" | — |
+| 2 | Code: `basic_types.py` with `list[int]`, `dict[str, int]`, `def f(x: int) -> str` | `python3 basic_types.py` |
+| 3 | Watch ArjanCodes "Protocols & Generics" | — |
+| 4 | Code: `protocols.py` with `Protocol`, `Generic[T]`, `TypeVar` | `python3 protocols.py` |
+| 4 | Watch Corey Schafer "mypy" | — |
+| 5 | Run: `uv add --dev mypy` → `mypy --strict .` | Fix all errors |
+| 6 | Commit: `git add . && git commit -m "Typing: Protocol, Generic, mypy strict"` | |
+
+**✅ Gate: `mypy --strict` passes with zero errors → Move to Async**
+
+---
+
+#### **DAY 3–4: Async** → `11_Advanced_Python/02_Async/`
+
+| Step | Action | Resource |
+|------|--------|----------|
+| 1 | Watch Corey Schafer "asyncio" (full video) | YouTube |
+| 2 | Code: `async_basics.py` — `async def`, `await`, `asyncio.gather` | `python3 async_basics.py` |
+| 3 | Code: `aiohttp_demo.py` — `aiohttp.ClientSession` | `uv add aiohttp` |
+| 4 | Code: `asyncpg_demo.py` — `asyncpg.connect`, `fetch` | `uv add asyncpg` |
+| 5 | Code: `taskgroup_demo.py` — `TaskGroup`, `Semaphore`, timeout | Python 3.11+ |
+| 6 | Commit: `git add . && git commit -m "Async: asyncio, aiohttp, asyncpg, TaskGroup"` | |
+
+**✅ Gate: Can write async DB fetch with semaphore → Move to Testing**
+
+---
+
+#### **DAY 5–6: Testing** → `11_Advanced_Python/03_Testing/`
+
+| Step | Action | Resource |
+|------|--------|----------|
+| 1 | Watch mCoding "pytest" (first 2 videos) | YouTube |
+| 2 | Code: `test_basic.py` — fixtures, parametrize, `tmp_path` | `pytest -v` |
+| 3 | Watch mCoding "hypothesis" | YouTube |
+| 4 | Code: `test_hypothesis.py` — `@given(st.integers())`, `@given(st.lists(st.integers()))` | `uv add hypothesis` |
+| 5 | Code: `test_mutation.py` — run `mutmut run` | `uv add mutmut` |
+| 6 | Configure `pyproject.toml`: `[tool.pytest.ini_options]`, `[tool.hypothesis]` | |
+| 6 | Commit: `git add . && git commit -m "Testing: pytest, hypothesis, mutmut"` | |
+
+**✅ Gate: `pytest -v` passes, `hypothesis` finds edge case → Move to Packaging**
+
+---
+
+#### **DAY 7: Packaging** → `11_Advanced_Python/04_Packaging/`
+
+| Step | Action | Command |
+|------|--------|---------|
+| 1 | Watch Corey Schafer "Python Packaging" / `uv` docs | YouTube / docs.astral.sh |
+| 2 | `uv init quantlens` in `11_Advanced_Python/04_Packaging/` | `uv init quantlens` |
+| 3 | Edit `pyproject.toml`: `[tool.mypy] strict = true`, `[project]` metadata | Edit file |
+| 4 | `uv add --dev mypy pytest hypothesis ruff` | `uv add ...` |
+| 4 | `uv build` → `uv publish --dry-run` | |
+| 5 | `uv pip install -e .` → import in Python | `uv pip install -e .` |
+| 6 | Commit: `git add . && git commit -m "Packaging: quantlens package, mypy strict, uv"` | |
+
+**✅ Gate: `uv build` succeeds, `uv pip install -e .` works → Move to Performance**
+
+---
+
+#### **DAY 8: Performance** → `11_Advanced_Python/05_Performance/`
+
+| Step | Action | Command |
+|------|--------|---------|
+| 1 | Read Numba "5-minute guide" | numba.readthedocs.io |
+| 2 | Code: `numba_demo.py` — `@jit(nopython=True)`, `@guvectorize` | `uv add numba` |
+| 2 | Read Polars "Expressions" + "Lazy" sections | docs.pola.rs |
+| 3 | Code: `polars_demo.py` — lazy API, expressions, streaming | `uv add polars` |
+| 3 | Profile: `py-spy record -o profile.svg -- python script.py` | `uv add py-spy` |
+| 4 | Commit: `git add . && git commit -m "Performance: numba, polars, py-spy"` | |
+
+**✅ Gate: `numba` speeds up loop 10×, Polars lazy query runs → PHASE 2 DONE**
+
+---
+
+### 🚀 PHASE 2 DONE CHECKLIST
+
+- [ ] `mypy --strict` passes on entire `quantlens` package
+- [ ] `pytest -v` + `hypothesis` passes
+- [ ] `uv build` succeeds, package installs via `uv pip install -e .`
+- [ ] `numba` kernel 10× faster than pure Python
+- [ ] Polars lazy query executes without materializing
+- [ ] `py-spy` generates flame graph
+
+**🎉 THEN → START PHASE 3: `12_Quant_Python/01_Polars_NumPy/`**
+
+---
+
+### 📚 EXACT DOCS TO READ (In Order)
+
+| Phase | Doc | URL | When |
+|-------|-----|-----|------|
+| Typing | `typing` module docs | `docs.python.org/3/library/typing.html` | Day 1–2 |
+| Typing | `mypy` docs | `mypy.readthedocs.io` | Day 1–2 |
+| Async | `asyncio` docs | `docs.python.org/3/library/asyncio.html` | Day 3 |
+| Async | `aiohttp` docs | `docs.aiohttp.org` | Day 3 |
+| Testing | `pytest` docs | `docs.pytest.org` | Day 5 |
+| Testing | `hypothesis` docs | `hypothesis.readthedocs.io` | Day 5 |
+| Packaging | `uv` docs | `docs.astral.sh/uv` | Day 7 |
+| Packaging | `pyproject.toml` spec | `packaging.python.org` | Day 7 |
+| Performance | Numba guide | `numba.readthedocs.io/en/stable/user/5minguide.html` | Day 8 |
+| Performance | Polars User Guide | `docs.pola.rs/user-guide/` | Day 8 |
+
+---
+
+## 🛑 DO NOT PROCEED UNTIL GATE PASSES
+
+Each phase has a **gate**. If gate fails → stay on that day. Do not rush.
+
+```
+Phase 1 (CampusX) → Gate: All basics done
+    ↓
+Phase 2 Day 1–2 (Typing) → Gate: mypy --strict passes
+    ↓
+Phase 2 Day 3–4 (Async) → Gate: Async DB fetch works
+    ↓
+Phase 2 Day 5–6 (Testing) → Gate: hypothesis finds bug
+    ↓
+Phase 2 Day 7 (Packaging) → Gate: uv build + install works
+    ↓
+Phase 2 Day 8 (Performance) → Gate: numba 10×, Polars lazy
+    ↓
+🎉 PHASE 2 DONE → START PHASE 3: 12_Quant_Python/
+```
 
 **Folder:** `11_Advanced_Python/`
 
@@ -156,21 +313,72 @@
 
 ---
 
-## 📺 PLAYLIST SUMMARY — EXACT ORDER
+## 📺 PLAYLIST SUMMARY — EXACT ORDER WITH LINKS
 
-| Phase | Channel / Source | Specific Playlist / Videos |
-|-------|------------------|----------------------------|
-| **Basics** | **CampusX** | Python Playlist (Complete: Basics → OOP → Decorators) |
-| **Advanced** | **ArjanCodes** | "Python Type Hints" (3 videos) |
-| **Advanced** | **Corey Schafer** | "mypy", "asyncio", "pytest", "packaging", "dataclasses" |
-| **Advanced** | **mCoding** | "hypothesis", "ruff", "py-spy", "uv", "pytest" |
-| **Quant** | **López de Prado** | *Advances in Financial ML* Ch 3,4,5,10 (READ) |
-| **Quant** | **QuantStart** | "Event-Driven Backtesting" series (YouTube) |
-| **Quant** | **Polars** | Official User Guide (read all) |
-| **Quant** | **nanobind** | Official docs (Binding, NumPy, Opaque) |
-| **ML Eng** | **MLflow** | Official docs (Tracking, Models, Registry) |
-| **ML Eng** | **FastAPI** | Official docs + ONNX Runtime server |
-| **ML Eng** | **Feast** | Official docs (or custom Redis+Parquet) |
+### Phase 1: CampusX (Episodes 1–60)
+**Playlist:** [CampusX Python Playlist](https://www.youtube.com/playlist?list=PLKnIA16_Rmvbr7zK9J9dF3U6q6YzK4j4A)  
+**Watch Episodes:** 1 → 60 (in order)  
+**Stop After:** Episode 60 (Decorators & Namespace)
+
+| Episode Range | Folder | Topics |
+|---------------|--------|--------|
+| 1–8 | `01_Strings` | Strings, I/O, variables, data types |
+| 9–15 | `02_Lists` | Lists, comprehensions, slicing |
+| 16 | `02b_Tuples` / `Tuples` | Tuples, unpacking |
+| 17–18 | `03_Operators` | Arithmetic, comparison, logical, bitwise |
+| 19–20 | `04_Control_Flow` | if/elif/else, match-case |
+| 21–24 | `04b_Loops` | for/while, break/continue, comprehensions |
+| 25–28 | `05_Dictionary` | Dict methods, merging, defaultdict |
+| 29–31 | `06_Exceptions` | try/except, custom exceptions, context managers |
+| 32 | `06b_Sets` | Set operations, frozenset |
+| 33–35 | `07_File_IO` | CSV, JSON, pathlib, context managers |
+| 36–42 | `08_Functions` | args/kwargs, closures, lambda, recursion, type hints |
+| 43–55 | `09_OOP` | Classes, inheritance, dunder methods, properties |
+| 56–60 | `10_Decorators_Namespace` | Decorators, functools, contextlib, scopes |
+
+**✅ After Episode 60 → STOP. Take Transition Gate. Then Phase 2.**
+
+---
+
+### Phase 2: Advanced Python (Exact Video Order)
+
+| Order | Channel | Exact Video Title / Search | Folder |
+|-------|---------|----------------------------|--------|
+| 1 | **ArjanCodes** | "Python Type Hints - The Basics" | `11_Advanced_Python/01_Typing/` |
+| 2 | **ArjanCodes** | "Python Protocols & Generics" or "Advanced Type Hints" | `11_Advanced_Python/01_Typing/` |
+| 3 | **Corey Schafer** | "Python Type Checking with mypy" | `11_Advanced_Python/01_Typing/` |
+| 4 | **Corey Schafer** | "Async IO in Python" (full video) | `11_Advanced_Python/02_Async/` |
+| 5 | **Corey Schafer** | "Python Asyncio Tutorial" (if separate) | `11_Advanced_Python/02_Async/` |
+| 6 | **mCoding** | "Property Based Testing with Hypothesis" | `11_Advanced_Python/03_Testing/` |
+| 7 | **mCoding** | "Python Testing with Pytest" (first 2 videos) | `11_Advanced_Python/03_Testing/` |
+| 8 | **Corey Schafer** | "Python Packaging" / "uv" | `11_Advanced_Python/04_Packaging/` |
+| 9 | **mCoding** | "Python Profiling with py-spy" / "Numba Tutorial" | `11_Advanced_Python/05_Performance/` |
+
+**Search Tip:** If exact title not found, search channel + keyword (e.g., "ArjanCodes Protocol", "Corey Schafer mypy").
+
+---
+
+### Phase 3: Quant (Read + Watch)
+
+| Order | Source | Exact Resource | Folder |
+|-------|--------|----------------|--------|
+| 1 | **Book** | *Advances in Financial ML* — **Read Ch 3, 4, 5, 10 only** | `12_Quant_Python/02_Quant_ML/` |
+| 2 | **YouTube** | **QuantStart** → "Event-Driven Backtesting" (playlist) | `12_Quant_Python/03_Backtesting/` |
+| 3 | **Docs** | **Polars User Guide** → Read: Lazy API, Expressions, Streaming | `12_Quant_Python/01_Polars_NumPy/` |
+| 4 | **Docs** | **nanobind** → "Binding a class", "NumPy arrays", "Opaque types" | `12_Quant_Python/04_Cpp_Bindings/` |
+| 5 | **Docs** | **MLflow** → Tracking, Models, Registry | `12_Quant_Python/05_MLOps/` |
+
+---
+
+### Phase 4: ML Engineering (Watch + Read)
+
+| Order | Source | Exact Resource | Folder |
+|-------|--------|----------------|--------|
+| 1 | **Docs** | MLflow → Tracking, Models, Registry | `13_ML_Engineering/01_MLOps/` |
+| 2 | **Docs** | FastAPI → Tutorial + ONNX Runtime Server | `13_ML_Engineering/02_Serving/` |
+| 3 | **Docs** | Feast → Quickstart OR custom Redis+Parquet | `13_ML_Engineering/03_Feature_Store/` |
+| 4 | **Video** | PyTorch → "Distributed Data Parallel Tutorial" | `13_ML_Engineering/04_Distributed/` |
+| 5 | **Docs** | ONNX Runtime → Optimization, Quantization | `13_ML_Engineering/05_Production/` |
 
 ---
 
