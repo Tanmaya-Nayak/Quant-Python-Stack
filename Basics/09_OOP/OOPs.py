@@ -77,36 +77,36 @@ class Atm:
 
 """
 
-
+"""
 class Fraction:
 
     # parameterized constructor
-    def __init__(self, x, y):
+    def __init__(self, x, y): #Constructor. Runs when an object is created.
         self.num = x
         self.den = y
 
-    def __str__(self):
+    def __str__(self):                   #Defines how the object should look as a string. Python calls it when you do print(fr1) or str(fr1). 
         return "{}/{}".format(self.num, self.den)
 
-    def __add__(self, other):
+    def __add__(self, other):    # Defines behavior for +
         new_num = self.num * other.den + other.num * self.den
         new_den = self.den * other.den
 
         return "{}/{}".format(new_num, new_den)
 
-    def __sub__(self, other):
+    def __sub__(self, other):    # __sub__ defines -
         new_num = self.num * other.den - other.num * self.den
         new_den = self.den * other.den
 
         return "{}/{}".format(new_num, new_den)
 
-    def __mul__(self, other):
+    def __mul__(self, other):  #__mul__ defines *
         new_num = self.num * other.num
         new_den = self.den * other.den
 
         return "{}/{}".format(new_num, new_den)
 
-    def __truediv__(self, other):
+    def __truediv__(self, other):  # __truediv__ defines / (division in Python 3)
         new_num = self.num * other.den
         new_den = self.den * other.num
 
@@ -126,8 +126,8 @@ print(fr1 + fr2)
 print(fr1 - fr2)
 print(fr1 * fr2)
 print(fr1 / fr2)
-
-
+"""
+"""
 class point:
 
     def __init__(self, x, y):
@@ -183,7 +183,7 @@ print(l1)
 print(p3)
 print(l1.point_on_line(p3))
 print(l1.shortest_distance(p3))
-
+"""
 
 class person:
     def __init__(self, name_input, country_input):
