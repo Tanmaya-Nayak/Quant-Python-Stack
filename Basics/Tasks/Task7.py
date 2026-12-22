@@ -297,7 +297,7 @@ while Enter == 0:
 class Instructor:
     def __init__(self):
         self.__name = ""
-        self.__technology_skill = []   # list (as question says)
+        self.__technology_skill = []  
         self.__experience = 0
         self.__avg_feedback = 0.0
 
